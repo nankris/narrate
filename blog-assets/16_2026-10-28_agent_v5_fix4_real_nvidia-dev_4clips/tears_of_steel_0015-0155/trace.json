@@ -3544,7 +3544,7 @@
         "warnings": [
           "Cue 3: unverified"
         ],
-        "outputs": "/workspace/hackathons/nebius-nvidia/narrate/samples/cached_runs/tears_of_steel_0015-0155"
+        "outputs": "narrate/samples/cached_runs/tears_of_steel_0015-0155"
       },
       "ok": true,
       "latency_s": 0,

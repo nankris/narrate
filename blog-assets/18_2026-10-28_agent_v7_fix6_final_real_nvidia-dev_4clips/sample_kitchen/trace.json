@@ -1353,7 +1353,7 @@
       "result": {
         "ok": true,
         "warnings": [],
-        "outputs": "/workspace/hackathons/nebius-nvidia/narrate/samples/cached_runs/sample_kitchen",
+        "outputs": "narrate/samples/cached_runs/sample_kitchen",
         "state": {
           "committed": [
             0,

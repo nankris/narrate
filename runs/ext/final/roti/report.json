@@ -8,7 +8,7 @@
   "mode": "director",
   "video_title": "How To Make Soft Layered Roti - Paratha",
   "ad_mode": "extended",
-  "input_path": "/workspace/hackathons/nebius-nvidia/narrate_opus/samples/cooking_roti_0028-0148.mp4",
+  "input_path": "narrate_opus/samples/cooking_roti_0028-0148.mp4",
   "detector": "silero-onnx",
   "speech_ratio": 0.3711825421989771,
   "detector_fallback_reason": null,

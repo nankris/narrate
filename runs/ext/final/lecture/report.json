@@ -8,7 +8,7 @@
   "mode": "director",
   "video_title": null,
   "ad_mode": "extended",
-  "input_path": "/workspace/hackathons/nebius-nvidia/narrate_opus/samples/failure_continuous_speech.mp4",
+  "input_path": "narrate_opus/samples/failure_continuous_speech.mp4",
   "detector": "silero-onnx",
   "speech_ratio": 1.00000625,
   "detector_fallback_reason": null,

@@ -23,7 +23,7 @@ export GRADIO_ANALYTICS_ENABLED=False
 check "required files" test -f README.md -a -f LICENSE -a -f DEVPOST.md -a -f DEMO_SCRIPT.md -a -f issues-found/INDEX.md
 check "documentation numbers" .venv/bin/python scripts/check_doc_numbers.py
 check "offline test suite" .venv/bin/python -m pytest -q
-check "secret scan" /workspace/tig-tools/secret_scan.sh "$ROOT"
+check "secret scan" tig-tools/secret_scan.sh "$ROOT"
 
 if (( fail )); then
   printf '\nPRE-SUBMIT: FAIL\n'

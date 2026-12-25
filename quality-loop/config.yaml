@@ -1,0 +1,53 @@
+# Quality loop config. Paths are relative to the narrate repo root. Edit, don't hard-code in loop.py.
+repo: .      # source repo (read-only for the loop; we clone it)
+key_file: .nebius_key  # Nebius Token Factory key, loaded into env only for REGEN
+usage_sh: usage.sh
+python: .venv/bin/python   # own venv; narrate/.venv was lost in the box rollback
+
+clips:                       # cached-run folder names to score
+  - nasa_chile_harvest_0000-0150
+  - tears_of_steel_0015-0155
+  - cooking_roti_0028-0148   # tracked since narrate 78434ed
+regen_clips:                 # clips the loop is allowed to re-generate on Nebius (~$0.75/round for all three)
+  - nasa_chile_harvest_0000-0150
+  - tears_of_steel_0015-0155
+  - cooking_roti_0028-0148
+
+target:                      # pass bar; 1.0 = 100% (the goal), 0.75 = first milestone
+  accuracy: 1.0              # fraction of cues with accuracy==2
+  fluency: 1.0               # fraction of cues judged native, natural English (fluency==2)
+  max_banned: 0
+  max_repeats: 0
+  max_timing_fail: 0
+  max_hindi_fail: 0          # Hindi cue scored 0 or EN/HI count mismatch
+  min_cue_ratio: 0.6         # a round cannot pass with fewer than 60% of round-1's cue count (anti-gaming)
+max_rounds: 8
+plateau_rounds: 2            # stop if the composite score has not improved for this many evals
+revert_on_regression: true   # rebuild from the best commit if a round got worse
+
+budget:
+  loop_usd: 3.00             # Nebius spend the loop may make (per run)
+  hackathon_cap_usd: 25.00   # lifetime cap
+  prior_spend_usd: 2.00      # conservative estimate of spend before the loop; set from the console
+  per_clip_est_usd: 0.35     # used when a clip has no previous report
+  per_clip_hard_usd: 0.45    # a regen that costs more stops the loop
+
+builders:                    # tried in order; first one under its cap is used
+  - {name: codex-main, kind: codex, acct: 1, codex_home: null, model: gpt-5.6-sol, cap_pct: 100}
+  - {name: codex-eazyml, kind: codex, acct: 2, codex_home: ~/.codex2, model: gpt-5.6-sol, cap_pct: 70}   # back to 70% cap from 6:00 AM IST 2026-10-29 (overnight full-use window ended)
+build_timeout_min: 60
+
+evaluator: {kind: agy, model: gemini-3.8-flash-high, timeout_s: 600, parallel: 4, chunk_cues: 5}
+reviewer:  {kind: claude, model: claude-opus-5-5, timeout_s: 1200, max_wait_min: 20}   # waits for a session reset if it is <= 20 min away
+reviewer_fallbacks:          # used if Opus errors or is rate-limited
+  - {kind: agy, model: claude-opus-5-5-high, timeout_s: 1200}
+  - {kind: agy, model: gemini-3.8-flash-high, timeout_s: 1200}
+second_reviewer: {kind: agy, model: claude-sonnet-5-5-high, timeout_s: 900, enabled: false}
+
+banned_regex:
+  - '\bwe (can )?see\b'
+  - '\b(the )?camera\b'
+  - '\bTITLE\b'
+  - '^\s*Screen\b'
+  - '\bvideo shows\b'
+repeat_jaccard: 0.5          # content-word Jaccard with previous cue at/above this = repeat

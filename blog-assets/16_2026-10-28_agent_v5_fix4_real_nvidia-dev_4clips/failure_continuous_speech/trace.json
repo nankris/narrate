@@ -106,7 +106,7 @@
       "result": {
         "ok": true,
         "warnings": [],
-        "outputs": "/workspace/hackathons/nebius-nvidia/narrate/samples/cached_runs/failure_continuous_speech",
+        "outputs": "narrate/samples/cached_runs/failure_continuous_speech",
         "state": {
           "committed": [],
           "remaining": [],

@@ -3278,7 +3278,7 @@
           "2 high-importance events lack an associated cue",
           "Cue 2: unverified"
         ],
-        "outputs": "/workspace/hackathons/nebius-nvidia/narrate/samples/cached_runs/sample_kitchen"
+        "outputs": "narrate/samples/cached_runs/sample_kitchen"
       },
       "ok": true,
       "latency_s": 0,

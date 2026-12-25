@@ -4738,7 +4738,7 @@
           "4 high-importance events lack an associated cue",
           "Cue 5: unverified"
         ],
-        "outputs": "/workspace/hackathons/nebius-nvidia/narrate/samples/cached_runs/nasa_chile_harvest_0000-0150"
+        "outputs": "narrate/samples/cached_runs/nasa_chile_harvest_0000-0150"
       },
       "ok": true,
       "latency_s": 0,

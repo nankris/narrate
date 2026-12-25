@@ -1710,7 +1710,7 @@
       "result": {
         "ok": true,
         "warnings": [],
-        "outputs": "/workspace/hackathons/nebius-nvidia/narrate/samples/cached_runs/tears_of_steel_0015-0155",
+        "outputs": "narrate/samples/cached_runs/tears_of_steel_0015-0155",
         "state": {
           "committed": [
             0,

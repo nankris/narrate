@@ -1,6 +1,6 @@
 # Extended AD progress (Round 8c), live log
 
-- 22:05 IST: Codex pid 631894 runs in /workspace/hackathons/night-shift/worktrees/narrate (another driver), not narrate_opus. Left alone.
+- 22:05 IST: Codex pid 631894 runs in narrate (another driver), not narrate_opus. Left alone.
 - roti_e5 ($0.0345): 8/8 pauses, +111.6 s. lecture_e5 ($0.0160): 3 pauses.
 - Scorer audit, roti_e5 (25 hallucinations / 18 chronology errors):
   - Single judge call hit 5000 output tokens, JSON truncated, all targets "omitted". Fixed: one call per cue window.

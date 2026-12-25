@@ -3515,7 +3515,7 @@
         "warnings": [
           "11 high-importance events lack an associated cue"
         ],
-        "outputs": "/workspace/hackathons/nebius-nvidia/narrate/samples/cached_runs/nasa_chile_harvest_0000-0150"
+        "outputs": "narrate/samples/cached_runs/nasa_chile_harvest_0000-0150"
       },
       "ok": true,
       "latency_s": 0,
